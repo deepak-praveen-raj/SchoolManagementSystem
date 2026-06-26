@@ -17,9 +17,15 @@ public class SecurityConfig {
 
 
         http.csrf(csrf -> csrf.disable());
-        http.authorizeHttpRequests(authorizeRequests -> authorizeRequests.requestMatchers("/admin","/teacher","/student").hasRole("ADMIN").anyRequest().authenticated());
+
+//        http.authorizeHttpRequests(auth -> auth
+//                .requestMatchers("/admin/**","/teacher/**","/student/**").permitAll()
+//                .anyRequest().authenticated()
+//        );
+
+        http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated());
         http.httpBasic(Customizer.withDefaults());
-        http.formLogin(Customizer.withDefaults());
+//        http.formLogin(Customizer.withDefaults());
         return http.build();
 
 
