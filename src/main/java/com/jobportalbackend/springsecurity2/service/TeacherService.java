@@ -37,4 +37,15 @@ public class TeacherService {
 
 
     }
+
+    public ResponseEntity<Student> getStudentByName(String studentName) {
+
+        Student studentDetail = studentRepository.findByStudentName(studentName);
+
+
+        return new ResponseEntity<>(studentDetail,HttpStatus.OK);
+
+
+
+    }
 }

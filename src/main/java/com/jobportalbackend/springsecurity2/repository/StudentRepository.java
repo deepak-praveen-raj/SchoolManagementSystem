@@ -12,4 +12,5 @@ public interface StudentRepository extends JpaRepository<Student,Integer> {
     @Query("SELECT s.attendance FROM Student s WHERE s.studentName = :student")
     int getAttendance(@Param("student") String student);
 
+    Student findByStudentName(String studentName);
 }

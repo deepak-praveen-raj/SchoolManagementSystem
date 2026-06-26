@@ -17,9 +17,17 @@ public class TeacherController {
     TeacherService teacherService;
 
 
-    @GetMapping("getStudent")
+    @GetMapping("getStudents")
     public List<Student> getStudents(){
         return teacherService.getStudents();
+    }
+
+    @PostMapping("getStudent")
+    public ResponseEntity<Student> getStudent(@RequestParam(name = "name") String studentName){
+
+        return teacherService.getStudentByName(studentName);
+
+
     }
 
 
@@ -27,6 +35,8 @@ public class TeacherController {
     public ResponseEntity<String> addStudent(@RequestBody Student student){
         return teacherService.addStudent(student);
     }
+
+
 
 
 
