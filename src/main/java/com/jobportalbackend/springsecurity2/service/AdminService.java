@@ -3,6 +3,8 @@ package com.jobportalbackend.springsecurity2.service;
 
 import com.jobportalbackend.springsecurity2.model.Student;
 import com.jobportalbackend.springsecurity2.model.Teacher;
+import com.jobportalbackend.springsecurity2.model.User;
+import com.jobportalbackend.springsecurity2.repository.AdminRepository;
 import com.jobportalbackend.springsecurity2.repository.StudentRepository;
 import com.jobportalbackend.springsecurity2.repository.TeacherRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +23,9 @@ public class AdminService {
 
     @Autowired
     private StudentRepository studentRepository;
+
+    @Autowired
+    private AdminRepository adminRepository;
 
 
 
@@ -44,8 +49,10 @@ public class AdminService {
 
     }
 
-    public ResponseEntity<String> addUser() {
+    public ResponseEntity<String> addUser(User user) {
+        adminRepository.save(user);
 
+        return new ResponseEntity<>("New User Details Added",HttpStatus.OK);
 
 
     }
