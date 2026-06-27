@@ -27,14 +27,13 @@ public class TeacherController {
 
         return teacherService.getStudentByName(studentName);
 
-
     }
-
 
     @PostMapping("addStudent")
     public ResponseEntity<String> addStudent(@RequestBody Student student){
         return teacherService.addStudent(student);
     }
+
 
 
 

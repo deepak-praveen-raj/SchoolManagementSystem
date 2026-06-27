@@ -32,10 +32,6 @@ public class TeacherService {
 
         return new ResponseEntity<>( "Saved",HttpStatus.OK);
 
-
-
-
-
     }
 
     public ResponseEntity<Student> getStudentByName(String studentName) {
