@@ -2,6 +2,7 @@ package com.jobportalbackend.springsecurity2.model;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +22,13 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+
+        String roleFromDb = user.getRoll();
+
+        String SpringRole = roleFromDb.replace("USER_","ROLE_");
+
+
+        return List.of(new SimpleGrantedAuthority(SpringRole));
     }
 
     @Override
