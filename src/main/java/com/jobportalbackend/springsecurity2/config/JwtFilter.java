@@ -54,13 +54,14 @@ public class JwtFilter extends OncePerRequestFilter {
 
 
             if(jwtConfig.validateToken(token,userDetails)){
-                UsernamePasswordAuthenticationToken authtoken =
+                UsernamePasswordAuthenticationToken authToken =
                         new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
 
 
-                authtoken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
-                SecurityContextHolder.getContext().setAuthentication(authtoken);
+                SecurityContextHolder.getContext().setAuthentication(authToken);
+
             }
 
 

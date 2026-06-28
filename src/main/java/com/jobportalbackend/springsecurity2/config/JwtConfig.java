@@ -81,8 +81,6 @@ public class JwtConfig {
     }
 
 
-
-
     public boolean validateToken(String token, UserDetails userDetails) {
         final String username = extractName(token);
         return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
