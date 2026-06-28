@@ -23,7 +23,7 @@ public class AdminController {
     @PostMapping("addUser")
     public ResponseEntity<String> addUser(@RequestBody User user) {
 
-        return adminService.addUser();
+        return adminService.addUser(user);
 
     }
 
