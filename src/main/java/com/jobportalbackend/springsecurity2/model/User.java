@@ -19,7 +19,14 @@ public class User {
     private Long id;
     private String username;
     private String password;
-    private String Roll;
+    private String roll;
+
+    public  User(String username, String password, String roll) {
+        this.username = username;
+        this.password = password;
+        this.roll = roll;
+    }
+
 
 
 }

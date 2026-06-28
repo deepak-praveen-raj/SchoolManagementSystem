@@ -3,14 +3,11 @@ package com.jobportalbackend.springsecurity2.service;
 
 import com.jobportalbackend.springsecurity2.model.Student;
 import com.jobportalbackend.springsecurity2.model.Teacher;
-import com.jobportalbackend.springsecurity2.model.User;
-import com.jobportalbackend.springsecurity2.repository.AdminRepository;
 import com.jobportalbackend.springsecurity2.repository.StudentRepository;
 import com.jobportalbackend.springsecurity2.repository.TeacherRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,12 +21,6 @@ public class AdminService {
 
     @Autowired
     private StudentRepository studentRepository;
-
-    @Autowired
-    private AdminRepository adminRepository;
-
-
-    BCryptPasswordEncoder bCryptPasswordEncoder = new BCryptPasswordEncoder(12);
 
 
 
@@ -53,13 +44,7 @@ public class AdminService {
 
     }
 
-    public ResponseEntity<String> addUser(User user) {
-
-
-        user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
-
-        adminRepository.save(user);
-        return new ResponseEntity<>("New User Details Added",HttpStatus.OK);
+    public ResponseEntity<String> addUser() {
 
 
 
