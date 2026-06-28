@@ -26,7 +26,7 @@ public class JwtFilter extends OncePerRequestFilter {
     private JwtConfig jwtConfig;
 
     @Autowired
-    ApplicationContext  applicationContext;
+    private ApplicationContext  applicationContext;
 
 
 
